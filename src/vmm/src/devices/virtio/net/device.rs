@@ -663,6 +663,8 @@ impl Net {
                     if !self.rate_limited_rx_single_frame(bytes) {
                         break;
                     }
+                    // Let the guest take this frame while the next ones are read.
+                    self.try_signal_queue(NetQueue::Rx)?;
                 }
                 Err(NetError::IO(err)) => {
                     // The tap device is non-blocking, so any error aside from EAGAIN is
