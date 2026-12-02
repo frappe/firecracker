@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.18.0-hotfix.2]
+
+### Fixed
+
+- virtio-net: publish each received frame to the guest, not only the full
+  batch. The guest can take frames and give back RX buffers while the tap is
+  read, so same-host VM to VM traffic no longer stalls in the RX ring. With
+  `VIRTIO_RING_F_EVENT_IDX` the guest gets the same number of interrupts as
+  before. On a Metal dev host, iperf3 goes from 12.9-13.1 to 15.1-15.3 Gbit/s
+  and RTT under load from 10-22 ms to 3.4-5 ms.
+
 ## [1.18.0-hotfix.1]
 
 ### Fixed
